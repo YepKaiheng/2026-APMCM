@@ -1,0 +1,97 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{fontspec,booktabs,tabularx,array,fancyhdr}
+\setmainfont{Times New Roman}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\pagestyle{fancy}\fancyhf{}\lhead{2026 APMCM \enspace|\enspace D}\rhead{apmcm26308551}\cfoot{\thepage}
+\setlength{\headheight}{16pt}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.24}
+\newcommand{\heading}[1]{\par\medskip{\Large\bfseries #1}\par\smallskip}
+\newcommand{\subh}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}
+\heading{AI 工具使用说明}
+\subh{工具与使用范围}
+据两名队员说明，竞赛期间分别通过 OpenAI Codex 使用以下模型。后文按项目记录说明典型交互及采用情况。
+
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}\toprule
+使用者 & 工具 & 模型 & 开发机构\\\midrule
+第一名队员 & Codex & GPT-6.1 Sol & OpenAI\\
+第二名队员 & Codex & GPT-6.2 Astra & OpenAI\\\bottomrule
+\end{tabularx}
+
+\subh{团队与工具分别承担的工作}
+团队选定 D 题，拟定了初步思路：先由钙钛矿组成预测违反度，再依据预测得分从各候选池中选出一种材料。团队提供题面、竞赛模板和参考线索，决定补做哪些对照实验，并对图件提出具体修改意见。
+
+\begin{tabularx}{\linewidth}{@{}p{.25\linewidth}X@{}}\toprule
+论文环节 & Codex 的具体用途\\\midrule
+第一问：预测 & 提出带隙混合模型、逐物性预测等备选方案，编写和调试 Python 代码，拟合模型并比较候选排名。\\
+第二、三问：选材 & 协助构建 QUBO、分析系数取整的影响；编写并运行调用 Kaiwu 本地 CPU 求解器的程序，将解码结果与枚举结果比较。\\
+英文写作 & 辅助翻译技术内容，起草和修订英文摘要、方法及结果等较大篇幅的文字，核对术语、数值表述和引文归属。\\
+图件与文件 & 编写晶胞及总流程图的绘图代码，用 LaTeX 排版论文，并整理程序和预测表。\\\bottomrule
+\end{tabularx}
+
+\newpage
+\heading{典型交互 · 编程与数值核对}
+以下问题与回复根据实际对话归纳，按主题分组。同一次请求涉及的不同任务分项列出。
+\par\medskip\textbf{Q1}\quad 能把检查前 50 个候选和只检查第 1 名的结果放在一起吗？\par
+\textbf{A1}\quad 程序在两个面板中绘制相同的模型。左图统计前 50 名命中的近目标数，右图显示首选的实际违反度比池内最低值高多少。\par
+{\itshape 采用与核验}\quad 两幅图沿用相同的模型顺序和随机种子标记，方便逐行对照。\par
+\par\medskip\textbf{Q2}\quad 要复现终稿图件，应该用哪个绘图版本？\par
+\textbf{A2}\quad 图件 PDF 的生成信息显示使用了 Matplotlib 3.10.8，数值实验环境记录的是 3.10.3。\par
+{\itshape 采用与核验}\quad 复现说明单列了使用 3.10.8 绘制终稿图件的命令，并逐份核对了图件的生成信息。\par
+\par\medskip\textbf{Q3}\quad 正文对照表中的名次能和完整候选清单逐项核对吗？\par
+\textbf{A3}\quad 按候选编号和组成匹配存档预测，两列得分分别升序排列，同分时按官方编号排序。\par
+{\itshape 采用与核验}\quad 导出表共 529 行；分别对两列得分重新排序，核对表中名次。\par
+\par\medskip\textbf{Q4}\quad 正式论文里的队号和题号都填对了吗？\par
+\textbf{A4}\quad 编译后的摘要页显示 D 题和队号 apmcm26308551，每一页的页眉均显示该队号。\par
+{\itshape 采用与核验}\quad 在编译后打开的 PDF 中核对，并按提交系统规定的文件名保存正式版。\par
+\newpage
+\heading{典型交互 · 晶胞与流程绘图}
+\par\medskip\textbf{Q5}\quad 晶胞中的原子为什么是方块和菱形？能改成球形吗？\par
+\textbf{A5}\quad 方块和菱形是区分元素的绘图标记。绘图程序可以改用有明暗的圆形表示原子，同时保留立方体外框，两幅图中同种元素沿用同一颜色。\par
+{\itshape 采用与核验}\quad 按队员要求使用球形原子，并直接标明角点和体心分别是哪种元素。\par
+\par\medskip\textbf{Q6}\quad 两个金属位点互换时，能用箭头把变化画出来吗？\par
+\textbf{A6}\quad 用同一视角并排展示两条公开氧化物记录，中间用箭头表示位点互换，在各自晶胞下方标出对应的带隙和违反度。\par
+{\itshape 采用与核验}\quad 图中可直接对照 2.50 eV 和 0.00 eV 两个带隙，图注说明这是两种分别计算过的组成。\par
+\par\medskip\textbf{Q7}\quad 盲候选的氧换氮过程值得单独画成一张晶胞图吗？\par
+\textbf{A7}\quad 化学式给出了每个化学式单位中一个氮、两个氧的计量关系。数据没有给出 O/N 的实测占位，把氮放到某个特定面上还需要额外假设。\par
+{\itshape 采用与核验}\quad 附录用图表达阴离子计数，正文保留有公开物性记录可对照的金属位点互换图。\par
+\par\medskip\textbf{Q8}\quad 能否用一张总流程图把三问串起来？\par
+\textbf{A8}\quad 上支先画 02 训练、03 选模和 04 预测；下支沿用选定的模型方案，用 02 和 03 重训，再分别画出全池求解和盲池扫描。\par
+{\itshape 采用与核验}\quad 图中分别指出两处检验：用已知标签检查预测，用评分表检查求解器。\par
+\newpage
+\heading{典型交互 · 图件读数与文件核验}
+\par\medskip\textbf{Q9}\quad 能给能带图加上坐标轴，让读者能直接读数吗？\par
+\textbf{A9}\quad 修改后的图用 eV 标明带边能量轴，另一幅图将模型带隙和公开带隙与题设允许区间放在同一轴上。\par
+{\itshape 采用与核验}\quad 以锆酸钙为例，可读出模型给出的 2.19 eV、公开记录的 6.50 eV，以及题设上限 3.10 eV。\par
+\par\medskip\textbf{Q10}\quad 用我们提供的支撑材料能重新编译英文论文吗？\par
+\textbf{A10}\quad 解压支撑包，使用其中的模板类和存档图件后可以编译。后续修订再次生成了论文 PDF，并检查了图件所在页。\par
+{\itshape 采用与核验}\quad 交付材料中包含可编辑的 LaTeX 源文件及论文使用的矢量图。\par
+\par\medskip\textbf{Q11}\quad 提交包中每个隐藏候选都有对应的预测吗？\par
+\textbf{A11}\quad 将包内 CSV 与官方文件 04 对照，3,703 个唯一编号完全匹配，所有预测值均为有限数。\par
+{\itshape 采用与核验}\quad 核对后的表以 q1\_holdout.csv 为文件名收入支撑 ZIP。\par
+\newpage
+\heading{建议取舍、结果核验与责任}
+\subh{更换预测模型后，盲选首位发生变化}
+修订后的论文在第一问和第三问盲池选择中采用混合模型，在第二问盲池选择中采用逐物性模型。第二问的选择依据是逐物性模型在两个随机种子下更好的首选验证结果。按团队要求，逐物性模型与混合模型使用相同的公开标记记录重训，然后对第二问同一批 529 个盲候选评分。Codex 编写了对照程序，给出两种首选在对方名单中的排名。
+
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+第二问盲候选 & 混合模型排名 & 逐物性模型排名\\\midrule
+$\mathrm{LaTiO_2N}$（ID 13153） & 1 & 6\\
+$\mathrm{SrTaO_2N}$（ID 2269） & 4 & 1\\\bottomrule
+\end{tabularx}
+
+这些排名说明，最先送检哪种材料取决于预测模型。修订后的摘要和结论将逐物性模型的首选作为第二问答案，同时保留混合模型首选作为敏感性对照。两种材料的真实违反度均未知。全部候选的排名保存在 \texttt{q2\_blind\_comparison.csv} 中。
+
+\subh{以计算记录核验了哪些结果}
+第一问将导出预测表与官方隐藏集逐项匹配，核对了 3,703 个唯一 ID 和相应预测值的有限性。公开验证标签可用于比较近目标检索效果，隐藏集精确目标的命中率仍未知。
+
+第二、三问复跑了 Kaiwu CPU 的 338 个分块求解，核对存档中的分块候选 ID、最低整数代价、并列解数和能量。直接扫描冻结评分表，复现了两个全量池的首选。后续修订新增了 318 次显式限制盲池成员的 CPU 分块求解，分别报告第二问逐物性模型和第三问混合模型的选择。这项检验确认了预测得分的最小值；验证盲候选的真实物性仍需独立计算或测量。
+
+\subh{来源说明}
+团队提供公开网络笔记作为参考线索。这些笔记影响了逐物性预测及零带隙对照的设计。论文对相应建议保留引文，数值结果来自本项目存档实验。
+
+\subh{团队责任}
+团队确定研究方向，并提出上述实验和修订要求。Codex 参与了备选模型建议、程序实现、绘图及英文起草。团队对所提交的论文、数值结论、引文与本说明负责。
+\end{document}

@@ -1,0 +1,97 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=24mm,right=24mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{fontspec,booktabs,tabularx,array,fancyhdr}
+\setmainfont{Times New Roman}
+
+\pagestyle{fancy}\fancyhf{}\lhead{2026 APMCM \enspace|\enspace D}\rhead{apmcm26308551}\cfoot{\thepage}
+\setlength{\headheight}{16pt}\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.24}
+\newcommand{\heading}[1]{\par\medskip{\Large\bfseries #1}\par\smallskip}
+\newcommand{\subh}[1]{\par\medskip{\large\bfseries #1}\par}
+\begin{document}
+\heading{Statement on the Use of AI}
+\subh{Tools and scope}
+During the competition, the two team members report using OpenAI Codex with the following models. The examples on the following pages describe the team's documented interactions at project level.
+
+\begin{tabularx}{\linewidth}{@{}lXXX@{}}\toprule
+User & Tool & Model & Provider\\\midrule
+First member & Codex & GPT-6.1 Sol & OpenAI\\
+Second member & Codex & GPT-6.2 Astra & OpenAI\\\bottomrule
+\end{tabularx}
+
+\subh{What the team and the tool contributed}
+We chose Problem D and set the initial direction: predict the violation score of a perovskite from its composition, then use that score to select one material from each candidate pool. We supplied the problem files, competition template and reference leads. We chose which additional comparisons to pursue and requested specific changes to the figures.
+
+\begin{tabularx}{\linewidth}{@{}p{.24\linewidth}X@{}}\toprule
+Part of the paper & Use of Codex\\\midrule
+Q1. Prediction & Suggested model variants, including a band-gap mixture and a property-first predictor. Wrote and debugged Python code to fit the models and compare their rankings.\\
+Q2 and Q3. Selection & Helped formulate the QUBO and examine coefficient rounding. Wrote and ran code using the local Kaiwu CPU solver and checked the decoded candidates against enumeration.\\
+English manuscript & Helped translate technical material and drafted and revised substantial parts of the English abstract, methods and results. Checked terminology, numerical claims and source attributions.\\
+Figures and files & Wrote plotting code for the crystal diagrams and workflow, typeset the paper in LaTeX and packaged the programs and prediction tables.\\\bottomrule
+\end{tabularx}
+
+\newpage
+\heading{Selected interactions · Programming and numerical checks}
+These questions and replies summarize the recorded exchanges. Related tasks from a single request are listed separately where they led to distinct changes.
+\par\medskip\textbf{Q1}\quad Can we show both checking 50 candidates and checking only one?\par
+\textbf{A1}\quad The revised plot uses the same models in both panels. One panel counts the near-targets retrieved in 50 checks. The other shows how much worse the first choice is than the best observed candidate.\par
+{\itshape Use and verification}\quad The two panels share row order and use the same seed symbols.\par
+\par\medskip\textbf{Q2}\quad Which plotting environment reproduces the final figures?\par
+\textbf{A2}\quad The PDF metadata identifies Matplotlib 3.10.8. The numerical experiment environment lists 3.10.3.\par
+{\itshape Use and verification}\quad The reproduction guide gives a separate rendering command for 3.10.8. The producer metadata was checked across the figure PDFs.\par
+\par\medskip\textbf{Q3}\quad Can the comparison table be checked against the full candidate list?\par
+\textbf{A3}\quad Join the saved predictions by candidate ID and composition. Sort each score column in ascending order and break ties by official ID.\par
+{\itshape Use and verification}\quad The exported file has 529 rows. The reported ranks were checked against an independent sort of both score columns.\par
+\par\medskip\textbf{Q4}\quad Does the final PDF show the correct team number and problem letter?\par
+\textbf{A4}\quad The compiled summary page shows Problem D and team apmcm26308551. The team number also appears in the header on every page.\par
+{\itshape Use and verification}\quad The formal PDF was checked after compilation and saved under the filename required by the submission portal.\par
+\newpage
+\heading{Selected interactions · Drawing structures and workflows}
+\par\medskip\textbf{Q5}\quad Why are the atoms drawn as squares and diamonds? Can we use spheres?\par
+\textbf{A5}\quad The shapes were plot symbols for the elements. The drawing routine can use shaded circles while retaining the cubic frame and the same element colors in both views.\par
+{\itshape Use and verification}\quad The team requested spheres. The revised figure labels the corner and central species directly.\par
+\par\medskip\textbf{Q6}\quad Can an arrow show what happens when the metal sites are exchanged?\par
+\textbf{A6}\quad Plot the two public oxide records side by side at the same viewing angle. Connect the panels with an exchange arrow and place each record's gap and violation beneath it.\par
+{\itshape Use and verification}\quad The figure pairs a gap of 2.50 eV with one of 0.00 eV. Its caption identifies two separately calculated compositions.\par
+\par\medskip\textbf{Q7}\quad Is an oxygen-to-nitrogen substitution diagram useful for the blind material?\par
+\textbf{A7}\quad The formula specifies one N and two O atoms per formula unit. It gives no measured O/N site ordering, so placing N on a specific face would require an extra assumption.\par
+{\itshape Use and verification}\quad The appendix illustrates anion counts. The main text uses the metal-site example with public property records.\par
+\par\medskip\textbf{Q8}\quad Can one workflow figure show how the three tasks connect?\par
+\textbf{A8}\quad Use one branch for training on 02, selecting on 03 and predicting 04. Carry the selected design to a second branch, refit on 02 and 03, then show the full-pool solve and blind-pool scan.\par
+{\itshape Use and verification}\quad The diagram distinguishes checking predictions against labels from checking the solver against a score table.\par
+\newpage
+\heading{Selected interactions · Reading figures and checking files}
+\par\medskip\textbf{Q9}\quad Can you add axes so the band diagram is easier to read?\par
+\textbf{A9}\quad The revised electronic-property figure labels the edge-energy axis in eV. A second axis shows the modeled and observed band gaps against the accepted interval.\par
+{\itshape Use and verification}\quad For calcium zirconate, the reader can compare the model's 2.19 eV with the observed 6.50 eV and the upper cutoff of 3.10 eV.\par
+\par\medskip\textbf{Q10}\quad Can the English paper be compiled from the material we provide?\par
+\textbf{A10}\quad The extracted support archive compiled using the supplied class and stored figures. After subsequent revisions, the manuscript was compiled again and the figure pages were inspected.\par
+{\itshape Use and verification}\quad The deliverables include the editable LaTeX source and the vector figures used by the paper.\par
+\par\medskip\textbf{Q11}\quad Does the submission package contain a prediction for every hidden ID?\par
+\textbf{A11}\quad The packaged CSV was compared with official file 04. Its 3,703 distinct IDs matched the holdout, and every prediction was finite.\par
+{\itshape Use and verification}\quad The checked table is included in the supporting ZIP under the filename q1\_holdout.csv.\par
+\newpage
+\heading{Adoption, verification and responsibility}
+\subh{A recommendation that changed with the predictor}
+The revised paper uses the mixture for Q1 and the blind Q3 selection, and the property-first predictor for the blind Q2 selection. The latter choice follows its better observed rank-one validation results under both seeds. At the team's request, the property-first model was refitted on the same public records as the mixture and evaluated on the same 529 blind Q2 candidates. Codex implemented the comparison and reported each winner's position in the other ranking.
+
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}\toprule
+Blind Q2 candidate & Mixture rank & Property-first rank\\\midrule
+$\mathrm{LaTiO_2N}$ (ID 13153) & 1 & 6\\
+$\mathrm{SrTaO_2N}$ (ID 2269) & 4 & 1\\\bottomrule
+\end{tabularx}
+
+These ranks show how the proposed first material changes with the predictor. The revised abstract and conclusion identify the property-first Q2 answer and retain the mixture nominee as a sensitivity comparison. Both candidates' physical violations remain unknown. The complete ranking appears in \texttt{q2\_blind\_comparison.csv}.
+
+\subh{What was checked against computation}
+For Q1, the exported prediction table was checked against the official holdout for 3,703 distinct IDs and finite scores. The public validation labels support comparisons of near-target retrieval. The hidden exact-target hit rate remains unknown.
+
+For Q2 and Q3, the 338 Kaiwu CPU block solves were rerun and checked against the stored block IDs, minimum integer costs, tie counts and energies. Scanning the frozen table reproduced both full-pool selections. A later revision added 318 membership-constrained blind-block CPU solves and reports the Q2 property-first selection and the Q3 mixture selection separately. This verifies optimization of the predicted scores; physical validation of a blind material would require an independent calculation or measurement.
+
+\subh{Source attribution}
+The team supplied public online notes as reference leads. Those notes influenced the property-first and zero-gap comparisons. The paper cites them for those suggestions and reports numerical results from the archived project experiments.
+
+\subh{Team responsibility}
+The team selected the research direction and requested the comparisons and revisions described above. Codex contributed model suggestions, executable code, figures and English prose. The team is responsible for the submitted paper, its numerical claims, its sources and this disclosure.
+\end{document}

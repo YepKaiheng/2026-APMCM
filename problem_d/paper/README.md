@@ -4,6 +4,7 @@ Team apmcm26308551. The manuscript uses the official APMCM class.
 
 | File | Contents |
 |---|---|
+| `problem_d/AI_Statement.pdf` (support ZIP) | Full English AI-use statement and selected recorded interactions |
 | [main.tex](main.tex) | Editable manuscript entry point |
 | [artifacts/q1_holdout.csv](artifacts/q1_holdout.csv) | 3,703 composition-only Q1 predictions, trained on 02 |
 | [artifacts/q23_full.csv](artifacts/q23_full.csv) | 8,112 frozen predictions from the 02+03 refit, including every Q2 row |
